@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Default Dark Exhibit Wall Palette (Matches Physical Backlit Cyltezo Wall) */
+  --bg-wall: #05090b;
+  --surface-1: rgba(11, 18, 23, 0.88);
+  --surface-2: rgba(17, 27, 35, 0.92);
+  --surface-3: rgba(25, 39, 50, 0.92);
+  --surface-glass: rgba(9, 15, 20, 0.82);
+  --border: rgba(120, 240, 56, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(120, 240, 56, 0.34);
+
+  --text-primary: #f1f7f4;
+  --text-secondary: #9bb1ba;
+  --text-muted: #647c87;
+
+  --bio-lime: #78f038;
+  --bio-lime-ink: #051108;
+  --bio-cyan: #22d3ee;
+  --bio-amber: #facc15;
+  --bio-emerald: #10b981;
+  --bio-glow: rgba(120, 240, 56, 0.35);
+  --cyan-glow: rgba(34, 211, 238, 0.32);
+
+  --hex-fill: rgba(244, 250, 247, 0.96);
+  --hex-ink: #0a1418;
+  --shadow-card: 0 18px 46px -18px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+/* Optional Clean Clinical Light Mode */
+html.light {
+  --bg-wall: #edf3f6;
+  --surface-1: rgba(255, 255, 255, 0.92);
+  --surface-2: #f4f8fa;
+  --surface-3: #e4edf2;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --border: rgba(5, 150, 105, 0.22);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(5, 150, 105, 0.45);
+
+  --text-primary: #0b161c;
+  --text-secondary: #3b5260;
+  --text-muted: #647b88;
+
+  --bio-lime: #15803d;
+  --bio-lime-ink: #ffffff;
+  --bio-cyan: #0284c7;
+  --bio-amber: #ca8a04;
+  --bio-emerald: #059669;
+  --bio-glow: rgba(21, 128, 61, 0.24);
+  --cyan-glow: rgba(2, 132, 199, 0.24);
+
+  --hex-fill: #ffffff;
+  --hex-ink: #0b161c;
+  --shadow-card: 0 14px 36px -16px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-wall);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 55% 42% at 10% 0%, rgba(120, 240, 56, 0.085), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 92% 10%, rgba(34, 211, 238, 0.075), transparent 68%),
+    radial-gradient(ellipse 40% 35% at 50% 100%, rgba(16, 185, 129, 0.06), transparent 70%);
+  background-attachment: fixed;
+}
+
+html.light body {
+  background-image:
+    radial-gradient(ellipse 55% 42% at 12% 0%, rgba(16, 185, 129, 0.09), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 88% 8%, rgba(2, 132, 199, 0.08), transparent 68%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.exhibit-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exhibit-card-glow {
+  border-color: var(--border);
+}
+
+.exhibit-card-glow:hover {
+  border-color: var(--border-strong);
+}
+
+/* Flowing neon energy dash animation along SVG hex circuits */
+@keyframes circuit-flow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-circuit {
+  stroke-dasharray: 10 12;
+  animation: circuit-flow 1.8s linear infinite;
+}
+
+@keyframes pulse-halo {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+.animate-halo {
+  animation: pulse-halo 2.4s ease-in-out infinite;
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stage {
+  animation: stage-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes conveyor-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+.animate-conveyor {
+  animation: conveyor-move 1.2s linear infinite;
+}
+
+/* View Transition liquid sweep */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: bio-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bio-reveal {
+  from {
+    clip-path: circle(0% at var(--reveal-x, 88%) var(--reveal-y, 5%));
+  }
+  to {
+    clip-path: circle(150% at var(--reveal-x, 88%) var(--reveal-y, 5%));
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
