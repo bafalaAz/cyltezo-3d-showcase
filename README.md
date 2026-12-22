@@ -22,17 +22,24 @@ A backlit dark-mode digital twin of the physical hexagonal manufacturing exhibit
 
 ![Cyltezo Hexagonal Process Wall](screenshots/hex-process-wall.png)
 
-### 2. Dedicated 3D Step Explainer — Production Bioreactor (Studio Render)
+### 2. Live 3D Isometric Facility Ops (Animated Cleanroom Operators & AGVs)
+Click **`3D Facility Ops`** in the top bar (or **`Watch Operators Working in 3D Facility`** from any process step) to watch **11 animated cleanroom operators** in sterile bunny suits and **3 autonomous AGV shuttles** actively operating all 6 Cyltezo® cleanroom suites (`ST-01` Upstream through `ST-06` Pen Assembly & Cold-Chain Truck Dock). Supports drag-to-orbit, click-to-follow camera tracking, individual operator pause/resume, speed multiplier (`1× / 2× / 4×`), floating glass HUD panels, and instant deep-links back into each step's 3D close-up — in both **Dark Exhibit Mode** and **Bright Lab Mode**:
+
+![Cyltezo 3D Facility Ops — Dark Exhibit Mode](screenshots/facility-3d-ops-dark.png)
+
+![Cyltezo 3D Facility Ops — Bright Lab Mode](screenshots/facility-3d-ops-light.png)
+
+### 3. Dedicated 3D Step Explainer — Production Bioreactor (Studio Render)
 Clicking any hexagon launches its bespoke 60fps 3D scene rendered with brushed stainless-steel shading, borosilicate glass reflections, specular-lit particles, soft studio floor shadows, playback speed controls (`0.5× Slow`, `1× Normal`, `1.8× Fast`), and live-synced 3-stage *"How This Step Works"* cards.
 
 ![Cyltezo 12,000L Production Bioreactor 3D](screenshots/bioreactor-3d-studio.png)
 
-### 3. 3D Autoinjector X-Ray Cutaway & Live Button Activation
+### 4. 3D Autoinjector X-Ray Cutaway & Live Button Activation
 Interactive 3D cutaway of the **Cyltezo® Pen (40 mg / 0.8 mL)** featuring ribbed elastomer stoppers, a compressed 3D helical stainless drive spring, glossy ergonomic polymer shells, and a live **Press Activation Button** simulator demonstrating *Before vs. After* activation (Click 1 spring release, dose delivery, green viewing window fill, and Click 2 passive safety shield lock).
 
 ![Cyltezo 3D Autoinjector Cutaway](screenshots/autoinjector-cutaway-3d.png)
 
-### 4. Live Batch Telemetry & Automated Optical Inspection Line
+### 5. Live Batch Telemetry & Automated Optical Inspection Line
 Real-time simulated GMP control room tracking upstream bioreactor sensors, fill volume accuracy, closed-loop IPC drift auto-correction (**Simulate Parameter Drift**), the 3 In-Process Control pillars (*Optical*, *Gravimetric*, *Dimensional*), and an animated **Automated Optical Visual Inspection Line** scanning prefilled syringes.
 
 ![Cyltezo Live Batch & Optical QC Monitor](screenshots/live-batch-qc.png)
@@ -44,6 +51,7 @@ Real-time simulated GMP control room tracking upstream bioreactor sensors, fill 
 | Module | Scope | Key Interactive Features |
 | --- | --- | --- |
 | **Hex Process Wall** | Full 21-Step Journey | Backlit 3D shadowbox hexagons, flowing circuit energy pulses, Phase I/II filter, hover Stage Inspector, **Guided Auto-Tour**, click any hexagon to launch its 3D explainer. |
+| **3D Facility Ops** | Live 6-Suite Campus | Full-screen 60fps isometric 3D cleanroom floor with **11 animated GMP operators**, **3 AGV shuttles**, cutaway **2–8 °C reefer truck**, floating glass HUD panels, **Follow Camera**, speed controls (`1×/2×/4×`), and step deep-links. |
 | **21-Step 3D Explainer** | Steps 1–21 Individually | 21 bespoke 60fps 3D studio renders (drag-to-orbit 360°, zoom, `0.5×/1×/1.8×` playback) paired with synchronized 3-phase *"How This Step Works"* cards and bottom 21-step switcher. |
 | **3D Bioprocess Lab** | Drug Substance (1–12) | Deep-dive 3D lab with live **Seed Train Scale** switcher (`1 mL` → `2 L` → `50 L` → `12,000 L`), **Impeller RPM** slider, 5-stage chromatography cascade + UV280 chromatogram, and TFF membrane. |
 | **3D Autoinjector Studio** | Drug Product (13–21) | **Before / After Fire Cutaway** with live spring activation & slow-mo, **3D Step-by-Step Assembly** (`PFS → LSA → TSA+LSA → Grip Shells → Label`) with Exploded View, and interactive **Finished Product Box** display case. |
@@ -119,14 +127,17 @@ src/
 │       ├── DrugSubstanceStep3D.tsx  # 12 individual 60fps 3D animations (Steps 1–12)
 │       ├── DrugProductStep3D.tsx    # 8 individual 60fps 3D animations (Steps 13–19, 21)
 │       ├── Autoinjector3DCanvas.tsx # Interactive 3D cutaway spring-fire & assembly engine (Step 20)
-│       └── Bioprocess3DCanvas.tsx   # Multi-scene 3D Bioprocess Lab engine
+│       ├── Bioprocess3DCanvas.tsx   # Multi-scene 3D Bioprocess Lab engine
+│       └── FacilityOps3DCanvas.tsx  # 60fps isometric 3D cleanroom campus with animated operators & AGVs
 ├── context/
 │   └── ShowcaseContext.tsx          # Unified tour, step navigation & live GMP simulation state
 ├── data/
 │   ├── cyltezoProcess.ts            # Exact 21-step process catalog & exhibit coordinates
+│   ├── facilityData.ts              # 6 cleanroom suites, 11 animated GMP operators & 3 AGV routes
 │   └── stepExplainerData.ts         # Synchronized 3-stage "How It Works" breakdowns
 └── pages/
     ├── HexWallView.tsx              # Recessed 3D shadowbox Hexagonal Process Wall twin
+    ├── FacilityOpsPage.tsx          # Floating glass HUD 3D Facility Operations command view
     ├── StepExplainerView.tsx        # Dedicated full-screen 3D explainer for each clicked step
     ├── BioprocessLabPage.tsx        # Phase I interactive 3D Bioprocess Lab
     ├── AutoinjectorStudioPage.tsx   # Phase II 3D Assembly, Fire Cutaway & Finished Box Studio

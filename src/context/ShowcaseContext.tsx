@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { PROCESS_STEPS } from '../data/cyltezoProcess';
+import type { SuiteId } from '../data/facilityData';
 import type {
   AutoMode,
   BioSceneId,
@@ -38,9 +39,12 @@ interface ShowcaseContextValue {
   assemblyStage: number; // 0..4
   setAssemblyStage: (n: number) => void;
 
-  // Jump from Hex Wall directly into dedicated 3D Step Explainer!
+  // Jump from Hex Wall directly into dedicated 3D Step Explainer or 3D Facility Ops!
   openStepExplainer: (stepId: string) => void;
   launch3DForStep: (step: ProcessStep) => void;
+  focusedSuiteId: SuiteId | null;
+  setFocusedSuiteId: (s: SuiteId | null) => void;
+  openFacilityForStep: (stepId: string) => void;
 
   // Live Simulated Batch Telemetry
   telemetryHistory: TelemetryPoint[];
@@ -66,12 +70,22 @@ const INITIAL_HISTORY: TelemetryPoint[] = Array.from({ length: 18 }).map((_, i) 
   fillMl: +(0.801 + Math.sin(i * 0.7) * 0.002).toFixed(3),
 }));
 
+export function stepIdToSuiteId(stepId: string): SuiteId {
+  if (stepId === 'ds-06') return 'bioreactor';
+  if (stepId === 'ds-07' || stepId === 'ds-08' || stepId === 'ds-09' || stepId === 'ds-10') return 'purification';
+  if (stepId === 'ds-11' || stepId === 'ds-12') return 'tff';
+  if (stepId === 'dp-01' || stepId === 'dp-02' || stepId === 'dp-03') return 'fill-finish';
+  if (stepId.startsWith('dp-')) return 'assembly-dock';
+  return 'upstream';
+}
+
 export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeTab, setActiveTab] = useState<ViewTab>('hex-wall');
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [wallFilter, setWallFilter] = useState<'all' | PhaseId>('all');
   const [selectedStepId, setSelectedStepId] = useState<string>('ds-01');
   const [tourPlaying, setTourPlaying] = useState<boolean>(false);
+  const [focusedSuiteId, setFocusedSuiteId] = useState<SuiteId | null>(null);
 
   const [bioScene, setBioScene] = useState<BioSceneId>('bioreactor');
   const [autoMode, setAutoMode] = useState<AutoMode>('cutaway');
@@ -181,6 +195,13 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openFacilityForStep = useCallback((stepId: string) => {
+    setTourPlaying(false);
+    setFocusedSuiteId(stepIdToSuiteId(stepId));
+    setActiveTab('facility-3d');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const launch3DForStep = useCallback((step: ProcessStep) => {
     setTourPlaying(false);
     if (step.linkedTab === 'bioprocess-3d') {
@@ -282,6 +303,9 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setAssemblyStage,
         openStepExplainer,
         launch3DForStep,
+        focusedSuiteId,
+        setFocusedSuiteId,
+        openFacilityForStep,
         telemetryHistory,
         liveTemp,
         livePh,

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import {
   ArrowRight,
+  Building2,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -278,6 +279,7 @@ export const HexWallView: React.FC = () => {
     tourPlaying,
     setTourPlaying,
     openStepExplainer,
+    openFacilityForStep,
   } = useShowcase();
 
   const substanceSteps = useMemo(() => PROCESS_STEPS.filter((s) => s.phase === 'drug-substance'), []);
@@ -483,6 +485,14 @@ export const HexWallView: React.FC = () => {
               >
                 <span>Watch Live 3D Animation: Step {selectedStep.number}</span>
                 <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <button
+                onClick={() => openFacilityForStep(selectedStep.id)}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--bio-cyan)]/45 bg-[var(--bio-cyan)]/10 py-2.5 text-xs font-bold text-[var(--bio-cyan)] transition hover:bg-[var(--bio-cyan)]/20"
+              >
+                <Building2 className="h-3.5 w-3.5" />
+                <span>Watch Operators Working in 3D Facility</span>
               </button>
 
               <div className="grid grid-cols-2 gap-2">

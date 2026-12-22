@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Building2,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -18,7 +19,7 @@ import { DrugProductStep3D } from '../components/three/DrugProductStep3D';
 import { Autoinjector3DCanvas } from '../components/three/Autoinjector3DCanvas';
 
 export const StepExplainerView: React.FC = () => {
-  const { selectedStep, selectStep, nextStep, prevStep, setActiveTab, theme } = useShowcase();
+  const { selectedStep, selectStep, nextStep, prevStep, setActiveTab, openFacilityForStep, theme } = useShowcase();
 
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState<0.5 | 1 | 1.8>(1);
@@ -94,7 +95,15 @@ export const StepExplainerView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => openFacilityForStep(selectedStep.id)}
+            className="flex items-center gap-1.5 rounded-xl border border-[var(--bio-cyan)]/45 bg-[var(--bio-cyan)]/10 px-3 py-2 text-xs font-bold text-[var(--bio-cyan)] transition hover:bg-[var(--bio-cyan)]/20"
+          >
+            <Building2 className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Watch Operators in 3D Facility</span>
+            <span className="md:hidden">3D Ops</span>
+          </button>
           <button
             onClick={prevStep}
             className="flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-bold hover:border-[var(--bio-lime)]"

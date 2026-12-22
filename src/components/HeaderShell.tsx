@@ -1,13 +1,14 @@
 import React from 'react';
-import { Activity, Atom, Hexagon, Moon, Pause, Play, Sun, Syringe } from 'lucide-react';
+import { Activity, Atom, Building2, Hexagon, Moon, Pause, Play, Sun, Syringe } from 'lucide-react';
 import { useShowcase } from '../context/ShowcaseContext';
 import type { ViewTab } from '../types/process';
 
 const TABS: Array<{ id: ViewTab; label: string; sub: string; icon: React.ReactNode }> = [
-  { id: 'hex-wall', label: 'Hex Process Wall', sub: '21-Step Digital Twin', icon: <Hexagon className="h-4 w-4" /> },
-  { id: 'bioprocess-3d', label: '3D Bioprocess Lab', sub: 'Drug Substance', icon: <Atom className="h-4 w-4" /> },
-  { id: 'autoinjector-3d', label: '3D Autoinjector', sub: 'Drug Product & Fire', icon: <Syringe className="h-4 w-4" /> },
-  { id: 'batch-monitor', label: 'Live Batch & QC', sub: 'Telemetry & Vision', icon: <Activity className="h-4 w-4" /> },
+  { id: 'hex-wall', label: 'Hex Process Wall', sub: '21-Step Digital Twin', icon: <Hexagon className="h-3.5 w-3.5" /> },
+  { id: 'facility-3d', label: '3D Facility Ops', sub: 'Live Operators', icon: <Building2 className="h-3.5 w-3.5" /> },
+  { id: 'bioprocess-3d', label: '3D Bioprocess Lab', sub: 'Drug Substance', icon: <Atom className="h-3.5 w-3.5" /> },
+  { id: 'autoinjector-3d', label: '3D Autoinjector', sub: 'Drug Product & Fire', icon: <Syringe className="h-3.5 w-3.5" /> },
+  { id: 'batch-monitor', label: 'Live Batch & QC', sub: 'Telemetry & Vision', icon: <Activity className="h-3.5 w-3.5" /> },
 ];
 
 export const HeaderShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -51,7 +52,7 @@ export const HeaderShell: React.FC<{ children: React.ReactNode }> = ({ children 
             <div className="leading-tight">
               <div className="flex items-center gap-2">
                 <span className="font-display text-base font-extrabold tracking-tight">CYLTEZO®</span>
-                <span className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--bio-lime)] sm:inline">
+                <span className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--bio-lime)] 2xl:inline">
                   adalimumab-adbm
                 </span>
               </div>
@@ -61,7 +62,7 @@ export const HeaderShell: React.FC<{ children: React.ReactNode }> = ({ children 
             </div>
           </button>
 
-          {/* Primary 4 Interactive Views */}
+          {/* Primary 5 Interactive Views */}
           <nav className="hidden items-center gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-1 xl:flex">
             {TABS.map((t) => {
               const active = activeTab === t.id;
@@ -69,7 +70,7 @@ export const HeaderShell: React.FC<{ children: React.ReactNode }> = ({ children 
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition 2xl:px-3 2xl:py-2 2xl:text-xs ${
                     active
                       ? 'bg-[var(--bio-lime)] text-[var(--bio-lime-ink)] shadow-lg shadow-[var(--bio-glow)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--surface-3)] hover:text-[var(--text-primary)]'

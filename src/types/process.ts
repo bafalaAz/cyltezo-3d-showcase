@@ -1,5 +1,5 @@
 export type PhaseId = 'drug-substance' | 'drug-product';
-export type ViewTab = 'hex-wall' | 'step-explainer' | 'bioprocess-3d' | 'autoinjector-3d' | 'batch-monitor';
+export type ViewTab = 'hex-wall' | 'facility-3d' | 'step-explainer' | 'bioprocess-3d' | 'autoinjector-3d' | 'batch-monitor';
 export type BioSceneId = 'dna-cell' | 'bioreactor' | 'chromatography' | 'tff-formulation';
 export type AutoMode = 'assembly' | 'cutaway' | 'finished-kit';
 export type ThemeMode = 'dark' | 'light';

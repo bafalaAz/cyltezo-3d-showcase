@@ -6,6 +6,7 @@ import { StepExplainerView } from './pages/StepExplainerView';
 import { BioprocessLabPage } from './pages/BioprocessLabPage';
 import { AutoinjectorStudioPage } from './pages/AutoinjectorStudioPage';
 import { BatchMonitorPage } from './pages/BatchMonitorPage';
+import { FacilityOpsPage } from './pages/FacilityOpsPage';
 
 const ActiveModule: React.FC = () => {
   const { activeTab } = useShowcase();
@@ -14,6 +15,8 @@ const ActiveModule: React.FC = () => {
       return <HexWallView />;
     case 'step-explainer':
       return <StepExplainerView />;
+    case 'facility-3d':
+      return <FacilityOpsPage />;
     case 'bioprocess-3d':
       return <BioprocessLabPage />;
     case 'autoinjector-3d':
